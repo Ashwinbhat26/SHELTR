@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHELTR — Travel Bold. Travel Safe.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --clay: #f5ede3;
+    --warm-white: #fdfaf6;
+    --rust: #c0432a;
+    --deep-rust: #8a2c18;
+    --blush: #e8b5a2;
+    --sage: #6b8c6b;
+    --charcoal: #1e1e1e;
+    --mid: #5a5047;
+    --light-border: rgba(90,80,71,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.4rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253,250,246,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em;
+    color: var(--rust);
+  }
+  .nav-logo span { font-style: italic; color: var(--charcoal); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--mid); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--rust); color: #fff;
+    border: none; padding: 0.65rem 1.5rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.05em; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--deep-rust); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--clay); color: var(--rust);
+    padding: 0.4rem 1rem; font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    width: fit-content; margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--rust); border-radius: 50%; display: inline-block; }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 900; line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--rust);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.8rem;
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--mid); max-width: 38ch;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--rust); color: #fff;
+    padding: 1rem 2.2rem; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--deep-rust); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,67,42,0.3); }
+  .btn-ghost {
+    background: transparent; color: var(--charcoal);
+    padding: 1rem 2.2rem; border: 1.5px solid var(--charcoal);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 400;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--rust); color: var(--rust); }
+
+  .hero-stat-row {
+    margin-top: 4rem;
+    display: flex; gap: 2.5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { border-left: 2px solid var(--blush); padding-left: 1rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--rust); }
+  .stat-label { font-size: 0.75rem; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* Hero right — visual */
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--clay);
+  }
+  .hero-bg-art {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 40%, rgba(192,67,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(107,140,107,0.1) 0%, transparent 70%);
+  }
+  .hero-card-stack {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 340px;
+  }
+  .app-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    padding: 1.5rem;
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  .app-card-header {
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;
+  }
+  .app-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--rust); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .app-card-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .app-card-sub { font-size: 0.72rem; color: var(--mid); }
+
+  .guardian-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .guardian-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.7rem 0.9rem; border-radius: 10px;
+    background: var(--warm-white);
+  }
+  .guardian-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .guardian-info { flex: 1; }
+  .guardian-name { font-size: 0.82rem; font-weight: 500; }
+  .guardian-loc { font-size: 0.7rem; color: var(--mid); }
+  .guardian-badge {
+    font-size: 0.65rem; font-weight: 500; padding: 0.2rem 0.5rem;
+    background: #e8f5e9; color: var(--sage); border-radius: 20px;
+  }
+
+  .card-mini {
+    position: absolute;
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    padding: 1rem 1.2rem;
+  }
+  .card-mini-sos {
+    top: -60px; right: -30px;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: floatCard 6s 2s ease-in-out infinite;
+  }
+  .sos-dot { width: 36px; height: 36px; border-radius: 50%; background: #fce8e8; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .sos-text .sos-title { font-size: 0.78rem; font-weight: 600; color: #c0432a; }
+  .sos-text .sos-sub { font-size: 0.68rem; color: var(--mid); }
+
+  .card-mini-route {
+    bottom: -50px; left: -40px;
+    animation: floatCard 6s 1s ease-in-out infinite;
+  }
+  .route-label { font-size: 0.7rem; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .route-bar {
+    height: 6px; border-radius: 3px; background: var(--clay);
+    position: relative; overflow: hidden; width: 160px;
+  }
+  .route-bar::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 60%; background: var(--sage); border-radius: 3px;
+  }
+  .route-meta { font-size: 0.72rem; color: var(--charcoal); font-weight: 500; margin-top: 0.3rem; }
+
+  /* ─── FEATURES ─── */
+  .section { padding: 7rem 6rem; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+    line-height: 1.1; letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+  .section-title em { font-style: italic; color: var(--rust); }
+
+  .features {
+    background: var(--charcoal);
+    color: var(--warm-white);
+  }
+  .features .section-title { color: var(--warm-white); }
+  .features .section-tag { color: var(--blush); }
+
+  .features-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.08);
+    margin-top: 4rem; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .feature-card {
+    background: var(--charcoal);
+    padding: 2.5rem; position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .feature-card:hover { background: #2a2a2a; }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--rust); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .feature-desc { font-size: 0.9rem; line-height: 1.7; color: rgba(253,250,246,0.65); }
+  .feature-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blush); border: 1px solid rgba(232,181,162,0.3);
+    padding: 0.25rem 0.6rem;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how { background: var(--clay); }
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .step { position: relative; padding-top: 1rem; }
+  .step::before {
+    content: ''; position: absolute; top: 2rem; left: 4rem; right: -2rem; height: 1px;
+    background: linear-gradient(to right, var(--rust), transparent);
+  }
+  .step:last-child::before { display: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: rgba(192,67,42,0.12); line-height: 1;
+    margin-bottom: -1rem;
+  }
+  .step-icon {
+    width: 52px; height: 52px; background: var(--rust);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+  }
+  .step-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .step-desc { font-size: 0.88rem; line-height: 1.7; color: var(--mid); }
+
+  /* ─── PROBLEM ─── */
+  .problem { background: var(--warm-white); }
+  .problem-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .problem-stats { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
+  .problem-stat {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1.5rem; border: 1px solid var(--light-border);
+  }
+  .problem-stat-num {
+    font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900;
+    color: var(--rust); flex-shrink: 0; line-height: 1;
+  }
+  .problem-stat-text { font-size: 0.88rem; line-height: 1.6; color: var(--mid); }
+
+  .quote-block {
+    position: relative; padding: 2.5rem;
+    background: var(--clay); border-left: 4px solid var(--rust);
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic;
+    line-height: 1.5; margin-bottom: 1rem; color: var(--charcoal);
+  }
+  .quote-attr { font-size: 0.8rem; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--rust); color: #fff;
+    padding: 7rem 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 900;
+    line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .cta-title em { font-style: italic; opacity: 0.7; display: block; }
+  .cta-sub { margin-top: 1rem; opacity: 0.85; font-size: 1rem; line-height: 1.7; }
+  .cta-right { display: flex; flex-direction: column; gap: 1rem; }
+  .email-form { display: flex; gap: 0; }
+  .email-input {
+    flex: 1; padding: 1rem 1.2rem;
+    border: none; background: rgba(255,255,255,0.15);
+    color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none;
+  }
+  .email-input::placeholder { color: rgba(255,255,255,0.5); }
+  .email-btn {
+    background: var(--charcoal); color: #fff;
+    border: none; padding: 1rem 1.5rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .email-btn:hover { background: #000; }
+  .cta-note { font-size: 0.75rem; opacity: 0.65; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal); color: rgba(253,250,246,0.6);
+    padding: 3rem 6rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--warm-white); }
+  .footer-logo span { font-style: italic; opacity: 0.5; }
+  .footer-note { font-size: 0.78rem; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SHELTR<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#problem">Why Now</a></li>
+  </ul>
+  <button class="nav-cta">Join Waitlist</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Women-First Travel Safety</div>
+    <h1 class="hero-headline">
+      The world<br>is yours.
+      <em>Travel bold.</em>
+    </h1>
+    <p class="hero-sub">
+      SHELTR connects solo women travelers with verified local guardians, safe routes, and an emergency network — so you can explore fearlessly.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary">Get Early Access</button>
+      <button class="btn-ghost">Watch Demo</button>
+    </div>
+    <div class="hero-stat-row">
+      <div class="stat">
+        <div class="stat-num">1.2M+</div>
+        <div class="stat-label">Solo women travelers yearly</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">73%</div>
+        <div class="stat-label">Feel unsafe at least once</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Apps built for them</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-art"></div>
+    <div class="hero-card-stack">
+      <!-- SOS mini card -->
+      <div class="card-mini card-mini-sos">
+        <div class="sos-dot">🚨</div>
+        <div class="sos-text">
+          <div class="sos-title">SOS Sent</div>
+          <div class="sos-sub">Guardian alerted · 0.3 km away</div>
+        </div>
+      </div>
+
+      <!-- Main guardian card -->
+      <div class="app-card">
+        <div class="app-card-header">
+          <div class="app-icon">🛡️</div>
+          <div>
+            <div class="app-card-title">Nearby Guardians</div>
+            <div class="app-card-sub">Barcelona · 3 verified nearby</div>
+          </div>
+        </div>
+        <div class="guardian-list">
+          <div class="guardian-item">
+            <div class="guardian-avatar" style="background:#fce8e8">👩</div>
+            <div class="guardian-info">
+              <div class="guardian-name">Amara T.</div>
+              <div class="guardian-loc">Gràcia · 0.4 km</div>
+            </div>
+            <div class="guardian-badge">✓ Verified</div>
+          </div>
+          <div class="guardian-item">
+            <div class="guardian-avatar" style="background:#e8f5e9">👩‍🦱</div>
+            <div class="guardian-info">
+              <div class="guardian-name">Sofia M.</div>
+              <div class="guardian-loc">El Born · 1.1 km</div>
+            </div>
+            <div class="guardian-badge">✓ Verified</div>
+          </div>
+          <div class="guardian-item">
+            <div class="guardian-avatar" style="background:#fff3e0">👩‍🦰</div>
+            <div class="guardian-info">
+              <div class="guardian-name">Lena K.</div>
+              <div class="guardian-loc">Eixample · 1.8 km</div>
+            </div>
+            <div class="guardian-badge">✓ Verified</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Route mini card -->
+      <div class="card-mini card-mini-route">
+        <div class="route-label">Safe Route Active</div>
+        <div class="route-bar"></div>
+        <div class="route-meta">Well-lit · 12 min · Community verified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section problem" id="problem">
+  <div class="problem-inner">
+    <div>
+      <div class="section-tag reveal">The Gap</div>
+      <h2 class="section-title reveal">A gap no one <em>solved.</em></h2>
+      <div class="problem-stats reveal">
+        <div class="problem-stat">
+          <div class="problem-stat-num">73%</div>
+          <div class="problem-stat-text">of solo women travelers report feeling unsafe in a foreign city — with no local they could trust to call</div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">89%</div>
+          <div class="problem-stat-text">say existing travel apps offer zero safety features designed specifically for women</div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">$180B</div>
+          <div class="problem-stat-text">market of women-led solo travel — with no dedicated safety platform</div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-block reveal">
+      <div class="quote-text">"I was lost at midnight in a city I didn't know. I had no one to call. I just walked and hoped."</div>
+      <div class="quote-attr">— Solo traveler, 28, returning from Southeast Asia</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" id="features">
+  <div class="section-tag reveal">What SHELTR Does</div>
+  <h2 class="section-title reveal">Four pillars of <em>fearless</em> travel.</h2>
+  <div class="features-grid reveal">
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title">Verified Guardian Network</div>
+      <div class="feature-desc">Background-checked local residents in 50+ cities who volunteer as on-call contacts. Every guardian is ID-verified, interview-screened, and community-rated.</div>
+      <span class="feature-tag">Guardian Trust Score™</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚨</div>
+      <div class="feature-title">One-Tap SOS</div>
+      <div class="feature-desc">Hold the power button for 2 seconds. Your live location is instantly shared with your nearest guardian, your emergency contacts, and local authorities if needed.</div>
+      <span class="feature-tag">Offline capable</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <div class="feature-title">Safe Route Planner</div>
+      <div class="feature-desc">AI-powered routes that favor well-lit streets, avoid harassment hotspots, and surface real-time alerts from other women in the community.</div>
+      <span class="feature-tag">Community-sourced data</span>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Women's Reviews</div>
+      <div class="feature-desc">Honest, women-only reviews of hostels, neighborhoods, restaurants, and transport. Know what Google Maps won't tell you, from people who get it.</div>
+      <span class="feature-tag">Verified women only</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+  <div class="section-tag reveal">Simple by Design</div>
+  <h2 class="section-title reveal">How <em>SHELTR</em> works.</h2>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">✈️</div>
+      <div class="step-title">Enter Your Destination</div>
+      <div class="step-desc">Tell SHELTR where you're headed. We surface your local guardian matches, safe zones, and community tips before you even land.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🤝</div>
+      <div class="step-title">Connect With a Guardian</div>
+      <div class="step-desc">Browse verified locals. Chat before you arrive. Set a check-in schedule. Your guardian is on standby — not a stranger, a trusted contact.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🌍</div>
+      <div class="step-title">Explore Boldly</div>
+      <div class="step-desc">Use safe routes, leave reviews, and hit that SOS if you ever need it. After your trip, become a guardian for the next woman. The circle continues.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div>
+    <h2 class="cta-title">
+      Be first.<br>
+      <em>Build the future of travel.</em>
+    </h2>
+    <p class="cta-sub">Join 4,000+ women already on the waitlist. Early access gets you free Guardian credits and lifetime founding member pricing.</p>
+  </div>
+  <div class="cta-right reveal">
+    <div class="email-form">
+      <input class="email-input" type="email" placeholder="your@email.com">
+      <button class="email-btn">Join Waitlist →</button>
+    </div>
+    <div class="cta-note">No spam. Just early access, updates, and a chance to shape what SHELTR becomes.</div>
+
+    <div style="margin-top:1.5rem; display:flex; gap:1.5rem;">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900;">4K+</div>
+        <div style="font-size:0.72rem; opacity:0.7; text-transform:uppercase; letter-spacing:0.08em;">On Waitlist</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900;">50+</div>
+        <div style="font-size:0.72rem; opacity:0.7; text-transform:uppercase; letter-spacing:0.08em;">Cities</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900;">200+</div>
+        <div style="font-size:0.72rem; opacity:0.7; text-transform:uppercase; letter-spacing:0.08em;">Guardians Ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SHELTR<span>. travel bold.</span></div>
+  <div class="footer-note">© 2025 SHELTR. Built for the itch.io hackathon. Made with care for solo women everywhere.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
